@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# generated / downloaded locally (rebuild with: python -m ayurvaidya.bootstrap)
+data/raw/
+data/qdrant/
+data/processed/
+data/state/
+data/*.db
+data/*.db-*
+scratch/
+.idea/
+.vscode/

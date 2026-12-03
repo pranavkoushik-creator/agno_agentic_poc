@@ -1,0 +1,14 @@
+services:
+  ayurvaidya:
+    build: .
+    ports: ["7777:7777"]
+    env_file: .env
+    environment:
+      AYURVAIDYA_HOST: 0.0.0.0
+      AYURVAIDYA_AUTH_ENABLED: "true"        # JWT + RBAC on in containers
+      AYURVAIDYA_DB_FILE: data/state/ayurvaidya.db
+      OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - ./data/qdrant:/app/data/qdrant        # embedded Qdrant index (built once by `make ingest`)
+      - ./data/state:/app/data/state          # sqlite: sessions, memory, learning, audit chain
+    restart: unless-stopped

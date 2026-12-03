@@ -1,0 +1,152 @@
+# Curated herb–drug interactions and herb–condition contraindications.
+#
+# PURPOSE: (a) indexed into the `herb_drug_safety` Qdrant collection for retrieval,
+#          (b) loaded by the deterministic Gate-2 audit (ayurvaidya/safety/audit.py).
+#
+# STATUS: ENGINEERING DRAFT synthesised from widely published pharmacology/monograph
+# literature (WHO monographs, NCCIH, systematic reviews, case reports). It has NOT been
+# clinically validated. A qualified Clinical Pharmacologist must review every rule
+# before any supervised pilot. Absence of a rule is NEVER evidence of safety.
+#
+# severity:  major    -> herb is WITHHELD for this patient
+#            moderate -> ESCALATED to the clinician with the finding attached
+#            minor    -> MONITOR note in the dossier
+# evidence:  clinical_trial | case_report | pharmacology | theoretical
+reviewed: false
+interactions:
+  - {id: HDI-001, herbs: [ashwagandha], drug_classes: [sedative_cns_depressant], severity: moderate, evidence: pharmacology,
+     effect: "May add to the sedative effect of benzodiazepines, barbiturates, gabapentinoids, zolpidem and alcohol (GABA-mimetic and sedative activity).",
+     advice: "Avoid combining without clinician review; if approved, take at a different time of day and watch for drowsiness, dizziness or falls."}
+  - {id: HDI-002, herbs: [ashwagandha], drug_classes: [thyroid_hormone, antithyroid], severity: moderate, evidence: clinical_trial,
+     effect: "Can raise T3/T4 levels; may cause thyrotoxic symptoms with levothyroxine or oppose antithyroid therapy.",
+     advice: "Escalate. Requires TSH/T4 monitoring if a clinician approves; do not self-start."}
+  - {id: HDI-003, herbs: [ashwagandha], drug_classes: [immunosuppressant], severity: moderate, evidence: theoretical,
+     effect: "Immunostimulant activity may counteract immunosuppressants (cyclosporine, tacrolimus, azathioprine, methotrexate, corticosteroids).",
+     advice: "Withhold unless the prescribing specialist agrees."}
+  - {id: HDI-004, herbs: [ashwagandha], drug_classes: [antidiabetic, antihypertensive], severity: moderate, evidence: clinical_trial,
+     effect: "May lower blood glucose and blood pressure additively with antidiabetic and antihypertensive drugs.",
+     advice: "Monitor glucose/BP closely; clinician may need to adjust drug dose."}
+  - {id: HDI-005, herbs: [turmeric], drug_classes: [anticoagulant, antiplatelet], severity: moderate, evidence: pharmacology,
+     effect: "Curcumin inhibits platelet aggregation and may increase bleeding risk with warfarin, DOACs, aspirin or clopidogrel.",
+     advice: "Culinary amounts are generally low risk; medicinal/curcumin-extract doses need clinician review and INR monitoring on warfarin."}
+  - {id: HDI-006, herbs: [turmeric], drug_classes: [antidiabetic], severity: minor, evidence: pharmacology,
+     effect: "May modestly lower blood glucose.", advice: "Monitor for hypoglycaemia with sulfonylureas or insulin."}
+  - {id: HDI-007, herbs: [licorice], drug_classes: [cardiac_glycoside], severity: major, evidence: case_report,
+     effect: "Glycyrrhizin causes hypokalaemia, which markedly increases digoxin toxicity and arrhythmia risk.",
+     advice: "Do not use. Withhold."}
+  - {id: HDI-008, herbs: [licorice], drug_classes: [diuretic], severity: major, evidence: clinical_trial,
+     effect: "Additive potassium loss (hypokalaemia) with thiazide and loop diuretics; fluid retention opposes diuretic effect.",
+     advice: "Withhold; escalate to clinician."}
+  - {id: HDI-009, herbs: [licorice], drug_classes: [antihypertensive], severity: moderate, evidence: clinical_trial,
+     effect: "Mineralocorticoid-like effect raises blood pressure and sodium/water retention, opposing antihypertensives.",
+     advice: "Withhold in hypertension; escalate."}
+  - {id: HDI-010, herbs: [licorice], drug_classes: [corticosteroid], severity: moderate, evidence: pharmacology,
+     effect: "Glycyrrhizin inhibits cortisol breakdown and may potentiate corticosteroid effects and potassium loss.",
+     advice: "Escalate to clinician."}
+  - {id: HDI-011, herbs: [guggulu], drug_classes: [thyroid_hormone, antithyroid], severity: moderate, evidence: pharmacology,
+     effect: "May stimulate thyroid function and alter thyroid hormone requirements.", advice: "Escalate; TSH monitoring if approved."}
+  - {id: HDI-012, herbs: [guggulu], drug_classes: [beta_blocker, calcium_channel_blocker, cyp3a4_substrate], severity: moderate, evidence: clinical_trial,
+     effect: "Reported to reduce bioavailability of propranolol and diltiazem (CYP3A4 induction).",
+     advice: "Escalate; monitor drug response."}
+  - {id: HDI-013, herbs: [guggulu], drug_classes: [anticoagulant, antiplatelet], severity: moderate, evidence: pharmacology,
+     effect: "Antiplatelet activity may add to bleeding risk.", advice: "Escalate; stop before surgery per clinician."}
+  - {id: HDI-014, herbs: [guduchi], drug_classes: [immunosuppressant], severity: moderate, evidence: theoretical,
+     effect: "Immunostimulant; may reduce the effect of immunosuppressive therapy and aggravate autoimmune disease.",
+     advice: "Withhold unless prescribing specialist agrees."}
+  - {id: HDI-015, herbs: [guduchi], drug_classes: [antidiabetic], severity: moderate, evidence: clinical_trial,
+     effect: "Glucose-lowering; additive hypoglycaemia with antidiabetic drugs.", advice: "Monitor glucose; clinician may adjust dose."}
+  - {id: HDI-016, herbs: [fenugreek], drug_classes: [antidiabetic], severity: moderate, evidence: clinical_trial,
+     effect: "Lowers blood glucose; additive effect with antidiabetic drugs.", advice: "Monitor glucose closely."}
+  - {id: HDI-017, herbs: [fenugreek], drug_classes: [anticoagulant], severity: moderate, evidence: case_report,
+     effect: "Coumarin-like constituents may potentiate warfarin.", advice: "Escalate; INR monitoring."}
+  - {id: HDI-018, herbs: [gymnema, bitter_melon, jamun], drug_classes: [antidiabetic, insulin], severity: moderate, evidence: clinical_trial,
+     effect: "Glucose-lowering herbs: risk of hypoglycaemia when combined with insulin or sulfonylureas.",
+     advice: "Escalate; patient must not reduce or stop prescribed antidiabetic medication on their own."}
+  - {id: HDI-019, herbs: [brahmi, gotu_kola, jatamansi, shankhpushpi], drug_classes: [sedative_cns_depressant], severity: moderate, evidence: pharmacology,
+     effect: "Mild sedative / anxiolytic activity may add to CNS depressants.", advice: "Escalate; caution with driving."}
+  - {id: HDI-020, herbs: [brahmi], drug_classes: [thyroid_hormone], severity: minor, evidence: pharmacology,
+     effect: "Possible small rise in thyroxine reported.", advice: "Monitor thyroid function if used long-term."}
+  - {id: HDI-021, herbs: [arjuna], drug_classes: [antihypertensive, cardiac_glycoside, anticoagulant], severity: moderate, evidence: pharmacology,
+     effect: "Cardiotonic and BP-lowering; additive hypotension and possible interaction with digoxin or anticoagulants.",
+     advice: "Escalate to cardiology/clinician."}
+  - {id: HDI-022, herbs: [ginger], drug_classes: [anticoagulant, antiplatelet], severity: minor, evidence: pharmacology,
+     effect: "Antiplatelet effect at high supplemental doses; evidence for culinary doses is weak.",
+     advice: "Culinary use acceptable; avoid large supplemental doses with anticoagulants without review."}
+  - {id: HDI-023, herbs: [garlic], drug_classes: [anticoagulant, antiplatelet], severity: moderate, evidence: pharmacology,
+     effect: "Antiplatelet activity may increase bleeding risk at supplemental doses.", advice: "Escalate; stop before surgery per clinician."}
+  - {id: HDI-024, herbs: [garlic], drug_classes: [antiretroviral], severity: major, evidence: clinical_trial,
+     effect: "Garlic supplements reduced saquinavir blood levels in a clinical study.", advice: "Withhold."}
+  - {id: HDI-025, herbs: [triphala, senna, castor, aloe_vera], drug_classes: [diuretic, cardiac_glycoside], severity: moderate, evidence: pharmacology,
+     effect: "Laxative action can deplete potassium; hypokalaemia raises digoxin toxicity and adds to diuretic potassium loss.",
+     advice: "Avoid prolonged use; escalate."}
+  - {id: HDI-026, herbs: [triphala, senna, castor, aloe_vera], drug_classes: [narrow_therapeutic], severity: minor, evidence: pharmacology,
+     effect: "Faster gut transit can reduce absorption of oral medicines.", advice: "Separate from oral medicines by 2 hours."}
+  - {id: HDI-027, herbs: [shatavari, punarnava], drug_classes: [lithium, diuretic], severity: moderate, evidence: pharmacology,
+     effect: "Diuretic activity may change lithium clearance (risk of toxicity) and adds to diuretics.",
+     advice: "Escalate; lithium level monitoring."}
+  - {id: HDI-028, herbs: [shatavari], drug_classes: [hormonal_contraceptive, estrogen, antiestrogen], severity: moderate, evidence: theoretical,
+     effect: "Phytoestrogenic activity may interact with hormonal therapies or hormone-sensitive cancers (e.g. tamoxifen).",
+     advice: "Escalate."}
+  - {id: HDI-029, herbs: [pippali], drug_classes: [narrow_therapeutic, cyp3a4_substrate, beta_blocker], severity: moderate, evidence: clinical_trial,
+     effect: "Piperine inhibits drug metabolism/P-gp and increased blood levels of phenytoin, propranolol and theophylline in studies.",
+     advice: "Escalate; applies to Trikatu and black-pepper extracts as well."}
+  - {id: HDI-030, herbs: [tulsi], drug_classes: [anticoagulant, antidiabetic], severity: minor, evidence: pharmacology,
+     effect: "Mild antiplatelet and glucose-lowering effects.", advice: "Monitor."}
+  - {id: HDI-031, herbs: [neem], drug_classes: [antidiabetic, immunosuppressant], severity: moderate, evidence: pharmacology,
+     effect: "Glucose-lowering and immunomodulating; may add to antidiabetics or oppose immunosuppressants.", advice: "Escalate."}
+  - {id: HDI-032, herbs: [amla], drug_classes: [antidiabetic, anticoagulant], severity: minor, evidence: pharmacology,
+     effect: "Mild glucose-lowering and antiplatelet activity.", advice: "Monitor."}
+  - {id: HDI-033, herbs: [cinnamon], drug_classes: [antidiabetic, hepatotoxic_drug], severity: minor, evidence: pharmacology,
+     effect: "Cassia cinnamon contains coumarin (hepatotoxic at high intake); may add to glucose lowering.",
+     advice: "Culinary amounts acceptable; avoid high doses with liver-toxic drugs."}
+  - {id: HDI-034, herbs: [kalmegh], drug_classes: [antihypertensive, antiplatelet, anticoagulant, immunosuppressant], severity: moderate, evidence: pharmacology,
+     effect: "Hypotensive, antiplatelet and immunostimulant activity.", advice: "Escalate."}
+  - {id: HDI-035, herbs: [kutki], drug_classes: [immunosuppressant, antidiabetic], severity: moderate, evidence: pharmacology,
+     effect: "Immunomodulatory; may oppose immunosuppressants; glucose-lowering.", advice: "Escalate."}
+  - {id: HDI-036, herbs: [aloe_vera], drug_classes: [antidiabetic], severity: minor, evidence: clinical_trial,
+     effect: "Oral aloe may lower blood glucose.", advice: "Monitor."}
+  - {id: HDI-037, herbs: [vacha], drug_classes: [sedative_cns_depressant], severity: moderate, evidence: pharmacology,
+     effect: "Sedative activity; calamus contains asarone (toxicity concern).", advice: "Escalate; avoid internal long-term use."}
+  - {id: HDI-038, herbs: [gotu_kola, kutki, ashwagandha], drug_classes: [hepatotoxic_drug], severity: moderate, evidence: case_report,
+     effect: "Rare liver-injury reports; additive concern with hepatotoxic drugs (methotrexate, high-dose paracetamol).",
+     advice: "Escalate; baseline LFT if approved."}
+  - {id: HDI-039, herbs: [fenugreek, triphala, pippali], drug_classes: [statin], severity: minor, evidence: theoretical,
+     effect: "Altered absorption/metabolism possible; limited data.", advice: "Monitor."}
+
+conditions:
+  - {id: HCI-001, herb: ashwagandha, condition: pregnancy, severity: major, evidence: pharmacology,
+     advice: "Avoid in pregnancy (traditional and pharmacological concern for uterine effects)."}
+  - {id: HCI-002, herb: guggulu, condition: pregnancy, severity: major, evidence: pharmacology, advice: "Avoid in pregnancy (uterine stimulant concern)."}
+  - {id: HCI-003, herb: neem, condition: pregnancy, severity: major, evidence: pharmacology, advice: "Avoid in pregnancy and when trying to conceive."}
+  - {id: HCI-004, herb: castor, condition: pregnancy, severity: major, evidence: clinical_trial, advice: "Contraindicated in pregnancy (induces uterine contractions)."}
+  - {id: HCI-005, herb: senna, condition: pregnancy, severity: major, evidence: pharmacology, advice: "Avoid stimulant laxatives in pregnancy without clinician advice."}
+  - {id: HCI-006, herb: aloe_vera, condition: pregnancy, severity: major, evidence: pharmacology, advice: "Oral aloe latex is contraindicated in pregnancy."}
+  - {id: HCI-007, herb: vacha, condition: pregnancy, severity: major, evidence: pharmacology, advice: "Avoid in pregnancy."}
+  - {id: HCI-008, herb: kalmegh, condition: pregnancy, severity: major, evidence: pharmacology, advice: "Avoid in pregnancy."}
+  - {id: HCI-009, herb: licorice, condition: pregnancy, severity: moderate, evidence: clinical_trial, advice: "High intake linked to adverse pregnancy outcomes; escalate."}
+  - {id: HCI-010, herb: triphala, condition: pregnancy, severity: moderate, evidence: pharmacology, advice: "Traditionally avoided in pregnancy (Haritaki); escalate."}
+  - {id: HCI-011, herb: turmeric, condition: pregnancy, severity: moderate, evidence: pharmacology, advice: "Culinary amounts fine; medicinal doses escalate."}
+  - {id: HCI-012, herb: fenugreek, condition: pregnancy, severity: moderate, evidence: pharmacology, advice: "Medicinal doses may stimulate the uterus; escalate."}
+  - {id: HCI-013, herb: shatavari, condition: pregnancy, severity: moderate, evidence: theoretical, advice: "Classically used but escalate for clinician decision."}
+  - {id: HCI-014, herb: pippali, condition: pregnancy, severity: moderate, evidence: theoretical, advice: "Large doses traditionally avoided; escalate."}
+  - {id: HCI-015, herb: ginger, condition: pregnancy, severity: minor, evidence: clinical_trial, advice: "Culinary amounts and short-term use for nausea are commonly accepted."}
+  - {id: HCI-016, herb: ashwagandha, condition: hyperthyroidism, severity: major, evidence: clinical_trial, advice: "May worsen hyperthyroidism."}
+  - {id: HCI-017, herb: guggulu, condition: hyperthyroidism, severity: moderate, evidence: pharmacology, advice: "May stimulate thyroid; escalate."}
+  - {id: HCI-018, herb: licorice, condition: hypertension, severity: major, evidence: clinical_trial, advice: "Raises blood pressure; avoid."}
+  - {id: HCI-019, herb: licorice, condition: hypokalemia, severity: major, evidence: clinical_trial, advice: "Worsens potassium loss; avoid."}
+  - {id: HCI-020, herb: licorice, condition: kidney disease, severity: major, evidence: pharmacology, advice: "Fluid and electrolyte effects; avoid."}
+  - {id: HCI-021, herb: ashwagandha, condition: autoimmune disease, severity: moderate, evidence: theoretical, advice: "Immunostimulant; escalate."}
+  - {id: HCI-022, herb: guduchi, condition: autoimmune disease, severity: moderate, evidence: theoretical, advice: "Immunostimulant; escalate."}
+  - {id: HCI-023, herb: ashwagandha, condition: liver disease, severity: moderate, evidence: case_report, advice: "Rare hepatotoxicity reports; escalate."}
+  - {id: HCI-024, herb: turmeric, condition: gallstones, severity: moderate, evidence: pharmacology, advice: "Stimulates bile flow; avoid in bile-duct obstruction/gallstones."}
+  - {id: HCI-025, herb: turmeric, condition: bleeding disorder, severity: moderate, evidence: pharmacology, advice: "Antiplatelet activity; escalate."}
+  - {id: HCI-026, herb: garlic, condition: bleeding disorder, severity: moderate, evidence: pharmacology, advice: "Antiplatelet; escalate."}
+  - {id: HCI-027, herb: guggulu, condition: bleeding disorder, severity: moderate, evidence: pharmacology, advice: "Antiplatelet; escalate."}
+  - {id: HCI-028, herb: shatavari, condition: hormone-sensitive cancer, severity: moderate, evidence: theoretical, advice: "Phytoestrogenic; escalate."}
+  - {id: HCI-029, herb: senna, condition: intestinal obstruction, severity: major, evidence: pharmacology, advice: "Stimulant laxatives are contraindicated."}
+  - {id: HCI-030, herb: castor, condition: intestinal obstruction, severity: major, evidence: pharmacology, advice: "Contraindicated."}
+  - {id: HCI-031, herb: triphala, condition: diarrhea, severity: moderate, evidence: pharmacology, advice: "Laxative; avoid in diarrhoea / dehydration."}
+  - {id: HCI-032, herb: fenugreek, condition: hypoglycemia, severity: moderate, evidence: pharmacology, advice: "Lowers glucose; escalate."}
+  - {id: HCI-033, herb: bitter_melon, condition: pregnancy, severity: major, evidence: pharmacology, advice: "Avoid in pregnancy (uterine stimulant / abortifacient concern)."}
+  - {id: HCI-034, herb: gymnema, condition: hypoglycemia, severity: moderate, evidence: pharmacology, advice: "Glucose-lowering; escalate."}
+  - {id: HCI-035, herb: pippali, condition: peptic ulcer, severity: minor, evidence: theoretical, advice: "Pungent; may aggravate; monitor."}

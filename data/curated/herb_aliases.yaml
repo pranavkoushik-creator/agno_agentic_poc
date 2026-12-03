@@ -1,0 +1,40 @@
+# canonical herb key -> names a patient / clinician / Samhita text might use.
+# A herb that is NOT in this file has no reviewed safety coverage -> Gate 2 withholds/escalates it.
+# STATUS: engineering draft — requires Clinical Pharmacologist review.
+herbs:
+  ashwagandha: {aliases: [ashwagandha, withania somnifera, indian ginseng, winter cherry, ashvagandha, asvagandha], sanskrit: Ashwagandha}
+  turmeric:    {aliases: [turmeric, haridra, curcuma longa, curcumin, haldi], sanskrit: Haridra}
+  licorice:    {aliases: [licorice, liquorice, yashtimadhu, mulethi, glycyrrhiza glabra, yastimadhu, madhuyashti], sanskrit: Yashtimadhu}
+  guggulu:     {aliases: [guggulu, guggul, commiphora mukul, gugulu, shuddha guggulu], sanskrit: Guggulu}
+  guduchi:     {aliases: [guduchi, giloy, tinospora cordifolia, amrita, gilo], sanskrit: Guduchi}
+  fenugreek:   {aliases: [fenugreek, methi, methika, trigonella foenum-graecum, methi dana], sanskrit: Methika}
+  gymnema:     {aliases: [gymnema, gurmar, madhunashini, gymnema sylvestre, meshashringi], sanskrit: Meshashringi}
+  bitter_melon: {aliases: [bitter melon, karela, karavellaka, momordica charantia, bitter gourd], sanskrit: Karavellaka}
+  jamun:       {aliases: [jamun, jambu, syzygium cumini, jambul, black plum], sanskrit: Jambu}
+  brahmi:      {aliases: [brahmi, bacopa, bacopa monnieri, jalabrahmi], sanskrit: Brahmi}
+  gotu_kola:   {aliases: [gotu kola, mandukaparni, centella asiatica, mandukparni], sanskrit: Mandukaparni}
+  jatamansi:   {aliases: [jatamansi, nardostachys jatamansi, spikenard], sanskrit: Jatamansi}
+  shankhpushpi: {aliases: [shankhpushpi, shankhapushpi, convolvulus pluricaulis, evolvulus alsinoides], sanskrit: Shankhapushpi}
+  arjuna:      {aliases: [arjuna, terminalia arjuna, arjun], sanskrit: Arjuna}
+  ginger:      {aliases: [ginger, shunthi, sunthi, zingiber officinale, adrak, ardraka, dry ginger], sanskrit: Shunthi}
+  garlic:      {aliases: [garlic, lasuna, lashuna, allium sativum, lehsun], sanskrit: Lasuna}
+  triphala:    {aliases: [triphala, haritaki, terminalia chebula, amalaki, bibhitaki, harad, behada, triphala churna], sanskrit: Triphala}
+  amla:        {aliases: [amla, amalaki, emblica officinalis, phyllanthus emblica, indian gooseberry, amlaki], sanskrit: Amalaki}
+  senna:       {aliases: [senna, sonamukhi, cassia angustifolia, swarnapatri, trivrit, nishoth], sanskrit: Swarnapatri}
+  castor:      {aliases: [castor, castor oil, eranda, ricinus communis, erand taila], sanskrit: Eranda}
+  aloe_vera:   {aliases: [aloe vera, kumari, ghritkumari, aloe barbadensis, kumari swarasa, aloe juice], sanskrit: Kumari}
+  shatavari:   {aliases: [shatavari, asparagus racemosus, shatavar, satavari], sanskrit: Shatavari}
+  punarnava:   {aliases: [punarnava, boerhavia diffusa, punarnava mandura], sanskrit: Punarnava}
+  kutki:       {aliases: [kutki, kutaki, picrorhiza kurroa, katuki], sanskrit: Katuki}
+  vacha:       {aliases: [vacha, acorus calamus, vach, sweet flag, bach], sanskrit: Vacha}
+  pippali:     {aliases: [pippali, long pepper, piper longum, pipli, black pepper, maricha, piperine, trikatu, piper nigrum], sanskrit: Pippali}
+  tulsi:       {aliases: [tulsi, holy basil, ocimum sanctum, ocimum tenuiflorum, tulasi], sanskrit: Tulasi}
+  neem:        {aliases: [neem, nimba, azadirachta indica, margosa, neem oil], sanskrit: Nimba}
+  cinnamon:    {aliases: [cinnamon, dalchini, twak, cinnamomum cassia, cinnamomum verum, cassia], sanskrit: Twak}
+  kalmegh:     {aliases: [kalmegh, bhunimba, andrographis paniculata, kiriyat], sanskrit: Bhunimba}
+  cumin:       {aliases: [cumin, jeera, jiraka, cuminum cyminum], sanskrit: Jiraka}
+  coriander:   {aliases: [coriander, dhanyaka, dhania, coriandrum sativum], sanskrit: Dhanyaka}
+  fennel:      {aliases: [fennel, saunf, shatapushpa, foeniculum vulgare, mishreya], sanskrit: Shatapushpa}
+  musta:       {aliases: [musta, nagarmotha, cyperus rotundus, nutgrass], sanskrit: Musta}
+  vidanga:     {aliases: [vidanga, embelia ribes, false black pepper, vayavidang], sanskrit: Vidanga}
+  bala:        {aliases: [bala, sida cordifolia, country mallow, kungyi], sanskrit: Bala}

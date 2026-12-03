@@ -1,0 +1,90 @@
+# Brand -> generic -> pharmacological classes.  Used by the Gate-2 safety audit to map
+# what a patient types ("Ecosprin", "Thyronorm") onto the classes the interaction rules key on.
+# Hybrid (BM25) retrieval handles brand-name tokens; this catalog handles deterministic audit.
+# STATUS: engineering draft — requires Clinical Pharmacologist review before any pilot.
+drugs:
+  warfarin:        {brands: [Coumadin, Warf, Uniwarfin, Warfarin], classes: [anticoagulant, narrow_therapeutic]}
+  acenocoumarol:   {brands: [Acitrom, Nicoumalone], classes: [anticoagulant, narrow_therapeutic]}
+  apixaban:        {brands: [Eliquis, Apigat], classes: [anticoagulant]}
+  rivaroxaban:     {brands: [Xarelto, Rivaroxaban], classes: [anticoagulant]}
+  dabigatran:      {brands: [Pradaxa], classes: [anticoagulant]}
+  clopidogrel:     {brands: [Plavix, Clopilet, Deplatt], classes: [antiplatelet]}
+  aspirin:         {brands: [Ecosprin, Disprin, Loprin, Aspirin, Ecospirin], classes: [antiplatelet, nsaid]}
+  ticagrelor:      {brands: [Brilinta, Ticagrelor], classes: [antiplatelet]}
+  prasugrel:       {brands: [Effient, Prasugrel], classes: [antiplatelet]}
+  metformin:       {brands: [Glycomet, Glucophage, Obimet, Metformin, Gluformin], classes: [antidiabetic]}
+  glimepiride:     {brands: [Amaryl, Glimy, Glimepiride, Glimestar], classes: [antidiabetic, sulfonylurea]}
+  gliclazide:      {brands: [Diamicron, Reclide, Gliclazide], classes: [antidiabetic, sulfonylurea]}
+  glipizide:       {brands: [Glynase, Glipizide, Minidiab], classes: [antidiabetic, sulfonylurea]}
+  sitagliptin:     {brands: [Januvia, Zita, Istavel], classes: [antidiabetic]}
+  vildagliptin:    {brands: [Galvus, Jalra, Vildagliptin], classes: [antidiabetic]}
+  teneligliptin:   {brands: [Tenepres, Teneligliptin, Ziten], classes: [antidiabetic]}
+  dapagliflozin:   {brands: [Forxiga, Oxra, Dapagliflozin], classes: [antidiabetic]}
+  empagliflozin:   {brands: [Jardiance, Empagliflozin], classes: [antidiabetic]}
+  pioglitazone:    {brands: [Pioglar, Pioz, Pioglitazone], classes: [antidiabetic]}
+  insulin:         {brands: [Lantus, Mixtard, Humulin, Novomix, Insugen, Tresiba, Basalog, Insulin], classes: [antidiabetic, insulin]}
+  levothyroxine:   {brands: [Thyronorm, Eltroxin, Synthroid, Thyrox, Levothyroxine, Thyroxine], classes: [thyroid_hormone, narrow_therapeutic]}
+  carbimazole:     {brands: [Neomercazole, Carbimazole], classes: [antithyroid]}
+  methimazole:     {brands: [Tapazole, Methimazole], classes: [antithyroid]}
+  amlodipine:      {brands: [Amlong, Norvasc, Amlokind, Amlodipine, Stamlo], classes: [antihypertensive, calcium_channel_blocker, cyp3a4_substrate]}
+  telmisartan:     {brands: [Telma, Micardis, Telmisartan, Telsartan], classes: [antihypertensive, arb]}
+  losartan:        {brands: [Losar, Cozaar, Losartan, Repace], classes: [antihypertensive, arb]}
+  olmesartan:      {brands: [Olmezest, Olmesartan, Benitec], classes: [antihypertensive, arb]}
+  ramipril:        {brands: [Cardace, Ramipril, Altace], classes: [antihypertensive, ace_inhibitor]}
+  enalapril:       {brands: [Envas, Enalapril], classes: [antihypertensive, ace_inhibitor]}
+  atenolol:        {brands: [Aten, Tenormin, Atenolol], classes: [antihypertensive, beta_blocker]}
+  metoprolol:      {brands: [Metolar, Betaloc, Metoprolol, Lopressor], classes: [antihypertensive, beta_blocker, cyp3a4_substrate]}
+  propranolol:     {brands: [Ciplar, Inderal, Propranolol], classes: [antihypertensive, beta_blocker, cyp3a4_substrate]}
+  bisoprolol:      {brands: [Concor, Bisoprolol], classes: [antihypertensive, beta_blocker]}
+  diltiazem:       {brands: [Dilzem, Diltiazem, Cardizem], classes: [antihypertensive, calcium_channel_blocker, cyp3a4_substrate]}
+  verapamil:       {brands: [Calaptin, Verapamil], classes: [antihypertensive, calcium_channel_blocker, cyp3a4_substrate]}
+  hydrochlorothiazide: {brands: [Hydrochlorothiazide, HCTZ, Aquazide], classes: [diuretic, antihypertensive]}
+  chlorthalidone:  {brands: [Thalitone, Chlorthalidone, Hythalton], classes: [diuretic, antihypertensive]}
+  furosemide:      {brands: [Lasix, Furosemide, Frusemide], classes: [diuretic]}
+  torsemide:       {brands: [Dytor, Torsemide, Torsinex], classes: [diuretic]}
+  spironolactone:  {brands: [Aldactone, Spironolactone, Lactone], classes: [diuretic, potassium_sparing]}
+  digoxin:         {brands: [Lanoxin, Digoxin, Digitek], classes: [cardiac_glycoside, narrow_therapeutic]}
+  amiodarone:      {brands: [Cordarone, Amiodarone, Tachyra], classes: [antiarrhythmic, narrow_therapeutic, cyp3a4_substrate]}
+  atorvastatin:    {brands: [Lipitor, Atorva, Storvas, Atorvastatin, Tonact], classes: [statin, cyp3a4_substrate]}
+  rosuvastatin:    {brands: [Crestor, Rosuvas, Rosuvastatin, Novastat], classes: [statin]}
+  simvastatin:     {brands: [Zocor, Simvastatin, Simvotin], classes: [statin, cyp3a4_substrate]}
+  alprazolam:      {brands: [Alprax, Xanax, Alprazolam, Restyl], classes: [sedative_cns_depressant, benzodiazepine]}
+  clonazepam:      {brands: [Rivotril, Clonotril, Clonazepam, Lonazep], classes: [sedative_cns_depressant, benzodiazepine, antiepileptic]}
+  lorazepam:       {brands: [Ativan, Lorazepam, Larpose], classes: [sedative_cns_depressant, benzodiazepine]}
+  diazepam:        {brands: [Valium, Calmpose, Diazepam], classes: [sedative_cns_depressant, benzodiazepine]}
+  zolpidem:        {brands: [Ambien, Nitrest, Zolpidem, Zolfresh], classes: [sedative_cns_depressant]}
+  phenobarbital:   {brands: [Gardenal, Phenobarbital, Phenobarbitone], classes: [sedative_cns_depressant, antiepileptic, narrow_therapeutic]}
+  gabapentin:      {brands: [Gabapin, Neurontin, Gabapentin], classes: [sedative_cns_depressant, antiepileptic]}
+  pregabalin:      {brands: [Lyrica, Pregalin, Pregabalin, Maxgalin], classes: [sedative_cns_depressant, antiepileptic]}
+  sertraline:      {brands: [Zoloft, Serta, Sertraline, Daxid], classes: [antidepressant, ssri]}
+  escitalopram:    {brands: [Nexito, Lexapro, Escitalopram, Cipralex], classes: [antidepressant, ssri]}
+  fluoxetine:      {brands: [Prozac, Fludac, Fluoxetine], classes: [antidepressant, ssri]}
+  amitriptyline:   {brands: [Tryptomer, Amitriptyline, Elavil], classes: [antidepressant, sedative_cns_depressant]}
+  phenytoin:       {brands: [Eptoin, Dilantin, Phenytoin], classes: [antiepileptic, narrow_therapeutic, cyp3a4_substrate]}
+  carbamazepine:   {brands: [Tegretol, Carbamazepine, Zen], classes: [antiepileptic, narrow_therapeutic, cyp3a4_substrate]}
+  valproate:       {brands: [Valparin, Encorate, Epilex, Valproate], classes: [antiepileptic]}
+  levetiracetam:   {brands: [Levipil, Keppra, Levetiracetam], classes: [antiepileptic]}
+  lithium:         {brands: [Lithosun, Lithium, Licab], classes: [lithium, narrow_therapeutic]}
+  prednisolone:    {brands: [Wysolone, Omnacortil, Prednisolone, Prednisone], classes: [corticosteroid, immunosuppressant]}
+  methylprednisolone: {brands: [Medrol, Methylprednisolone], classes: [corticosteroid, immunosuppressant]}
+  dexamethasone:   {brands: [Dexona, Decadron, Dexamethasone], classes: [corticosteroid]}
+  cyclosporine:    {brands: [Sandimmun, Cyclosporine, Ciclosporin, Panimun], classes: [immunosuppressant, narrow_therapeutic, cyp3a4_substrate]}
+  tacrolimus:      {brands: [Pangraf, Prograf, Tacrolimus], classes: [immunosuppressant, narrow_therapeutic, cyp3a4_substrate]}
+  azathioprine:    {brands: [Imuran, Azoran, Azathioprine], classes: [immunosuppressant]}
+  mycophenolate:   {brands: [Cellcept, Mycophenolate, Mycept], classes: [immunosuppressant]}
+  methotrexate:    {brands: [Folitrax, Methotrexate, Mexate], classes: [immunosuppressant, hepatotoxic_drug, narrow_therapeutic]}
+  hydroxychloroquine: {brands: [HCQS, Hydroxychloroquine, Plaquenil], classes: [immunosuppressant]}
+  ibuprofen:       {brands: [Brufen, Ibugesic, Ibuprofen], classes: [nsaid]}
+  diclofenac:      {brands: [Voveran, Diclofenac, Voltaren], classes: [nsaid]}
+  naproxen:        {brands: [Naprosyn, Naproxen], classes: [nsaid]}
+  paracetamol:     {brands: [Crocin, Dolo, Paracetamol, Calpol, Acetaminophen], classes: [analgesic, hepatotoxic_drug]}
+  levonorgestrel:  {brands: [Mala-D, Ovral-L, Levonorgestrel, Unwanted-72], classes: [hormonal_contraceptive]}
+  estradiol:       {brands: [Progynova, Estradiol, Climen], classes: [hormonal_contraceptive, estrogen]}
+  tamoxifen:       {brands: [Nolvadex, Tamoxifen, Tamodex], classes: [antiestrogen, chemotherapy]}
+  saquinavir:      {brands: [Invirase, Saquinavir], classes: [antiretroviral, cyp3a4_substrate]}
+  ritonavir:       {brands: [Norvir, Ritonavir], classes: [antiretroviral, cyp3a4_substrate]}
+  theophylline:    {brands: [Deriphyllin, Theophylline, Theo-Asthalin], classes: [narrow_therapeutic, cyp3a4_substrate]}
+  pantoprazole:    {brands: [Pan, Pantocid, Pantoprazole, Pantop], classes: [ppi]}
+  omeprazole:      {brands: [Omez, Omeprazole, Prilosec], classes: [ppi]}
+  rabeprazole:     {brands: [Razo, Rabeprazole, Veloz], classes: [ppi]}
+  allopurinol:     {brands: [Zyloric, Allopurinol, Zyloprim], classes: [gout_agent]}
