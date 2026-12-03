@@ -63,9 +63,9 @@ with no key; **use a hosted/frontier model for real dossiers and speed.**
 
 ## Data (Phase 1) — see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)
 
-`ayurveda_samhitas` **8,252 chunks** — Siddhanta Kosha (162), Amidha herb DB (360), Nighantu monographs (3,302), Charaka handbook with verse tags (1,076), Sushruta Bhishagratna (2,493, five sthanas), Ashtanga Hridaya (552), API vol. 1 (307).
-`herb_drug_safety` **2,596 chunks** — HDI literature corpus (2,113 windows from 94 PMC articles), Nighantu safety sections (409), curated interaction/contraindication rules (74).
-Every chunk carries `source, sthana, chapter, topic, license, attribution` (+ `verse`, `verse_verified`, `shloka` where real). **174 metal/Rasa-Shastra chunks were excluded** (audit: `data/processed/excluded_audit.jsonl`). Evaluated-and-rejected sources (licence or quality) are listed in the docs and the UI.
+`ayurveda_samhitas` **8,293 chunks** — Siddhanta Kosha (162), Amidha herb DB (360), Nighantu monographs (3,343), Charaka handbook with verse tags (1,076), Sushruta Bhishagratna (2,493, five sthanas), Ashtanga Hridaya (552), API vol. 1 (307).
+`herb_drug_safety` **2,604 chunks** — HDI literature corpus (2,116 windows from 94 PMC articles), Nighantu safety sections (414), curated interaction/contraindication rules (74).
+Every chunk carries `source, sthana, chapter, topic, license, attribution` (+ `verse`, `verse_verified`, `shloka` where real). **175 metal/Rasa-Shastra chunks were excluded** (audit: `data/processed/excluded_audit.jsonl`). Evaluated-and-rejected sources (licence or quality) are listed in the docs and the UI.
 
 ## Evaluation (Phase 5)
 
@@ -76,7 +76,7 @@ Every chunk carries `source, sthana, chapter, topic, license, attribution` (+ `v
 
 | Verified | How |
 |---|---|
-| Ingestion of all 9 sources into local Qdrant; hybrid search with real filters | ran; 8,252 + 2,596 chunks; filter fix for local Qdrant hybrid (see `knowledge/stores.py`) |
+| Ingestion of all 9 sources into local Qdrant; hybrid search with real filters | ran; 8,293 + 2,604 chunks; filter fix for local Qdrant hybrid (see `knowledge/stores.py`) |
 | Gates 1–3, pause/resume, emergency stop, injection block, audit chain, RBAC 401/403/404 | 48 pytest tests on the **real Agno workflow** + HTTP flows against the running server |
 | AgentOS: agents/team/workflow endpoints, tracing to DB, scheduler, JWT/RBAC on native routes | ran the server in both auth modes |
 | Full live consultation (Team → selector → Gate 2 → draft → clinician approve → PDF/MD) | ran end-to-end with **qwen2.5:3b** via local Ollama |
